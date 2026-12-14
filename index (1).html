@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#DCE7F0">
+<title>PrepareKora — Mock Test Preview</title>
+<style>
+@font-face{
+  font-family:"Jyotirupa";
+  src:url("fonts/Jyotirupa.ttf") format("truetype");
+  font-display:swap;
+}
+:root{
+  --storm:#2C3540;
+  --sky:#DCE7F0;
+  --sun:#FFD21F;
+  --ink:#15191e;
+  --muted:#68737e;
+  --paper:#f8fafb;
+  --line:#c7d2dc;
+  --white:#fff;
+  --radius:14px;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--ink);min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+body.as-mode,body.as-mode button,body.as-mode input{font-family:"Jyotirupa",ui-sans-serif,sans-serif}
+.topbar{
+  height:72px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(18px,5vw,72px);background:rgba(248,250,251,.88);
+  border-bottom:1px solid rgba(44,53,64,.12);position:sticky;top:0;z-index:5;
+  backdrop-filter:blur(12px)
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.6px;font-size:20px}
+.brand-mark{width:32px;height:32px;border-radius:9px;background:var(--storm);display:grid;place-items:center;color:var(--sun);font-size:17px;font-weight:900}
+.brand .dot{color:#77828c;font-weight:650}
+.top-actions{display:flex;gap:9px;align-items:center}
+.pill,.small-btn{
+  border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:#fff;
+  color:var(--storm);font-size:12px;font-weight:750
+}
+.pill.active{background:var(--storm);border-color:var(--storm);color:#fff}
+.preview-tag{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#75818d;font-weight:800;margin-right:8px}
+.page{max-width:1160px;margin:0 auto;padding:42px 22px 70px}
+.hero{
+  display:grid;grid-template-columns:1.08fr .92fr;gap:22px;align-items:stretch
+}
+.hero-main{
+  background:var(--storm);color:#fff;border-radius:20px;padding:clamp(25px,4vw,48px);
+  position:relative;overflow:hidden;min-height:435px;display:flex;flex-direction:column
+}
+.hero-main:after{
+  content:"";position:absolute;width:290px;height:290px;border:1px solid rgba(255,255,255,.13);
+  border-radius:50%;right:-105px;bottom:-150px;box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.02)
+}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;font-weight:850;color:var(--sun)}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sun)}
+.hero-main h1{font-size:clamp(37px,5.3vw,64px);line-height:.99;letter-spacing:-2.8px;margin:28px 0 17px;max-width:590px}
+.hero-main h1 span{color:var(--sun)}
+.hero-main p{color:#dbe3e9;line-height:1.7;max-width:510px;font-size:15px;margin:0}
+.hero-footer{margin-top:auto;padding-top:36px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:relative;z-index:1}
+.primary{
+  border:0;background:var(--sun);color:#171b20;font-weight:900;border-radius:9px;
+  padding:15px 20px;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .18s,box-shadow .18s
+}
+.primary:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.primary:active{transform:translateY(1px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.subtle-note{font-size:11px;color:#b8c4ce}
+.hero-side{display:flex;flex-direction:column;gap:14px}
+.side-card{background:var(--paper);border:1px solid rgba(44,53,64,.1);border-radius:18px;padding:24px}
+.benefit-card{background:var(--sun);color:var(--ink);min-height:132px;display:flex;justify-content:space-between;gap:15px;align-items:center}
+.benefit-card .big-check{width:55px;height:55px;border-radius:50%;display:grid;place-items:center;background:var(--storm);color:var(--sun);font-size:25px;font-weight:900;flex:0 0 auto}
+.side-label{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;font-weight:850;opacity:.7}
+.side-card h2{font-size:22px;letter-spacing:-.7px;margin:9px 0 5px}
+.side-card p{font-size:12px;line-height:1.6;color:#5c6872;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#eef3f6;border:1px solid #d8e1e8;border-radius:12px;padding:15px 12px}
+.stat strong{font-size:25px;letter-spacing:-1px;display:block;color:var(--storm)}
+.stat span{font-size:10px;color:#65717c;font-weight:750}
+.instructions{margin-top:14px}
+.instructions h3{font-size:13px;margin:0 0 13px}
+.instruction{display:flex;gap:10px;align-items:flex-start;margin:9px 0;color:#56616b;font-size:11px;line-height:1.5}
+.instruction b{width:18px;height:18px;border-radius:6px;background:var(--sky);color:var(--storm);display:grid;place-items:center;font-size:10px;flex:0 0 auto}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:38px 2px 14px}
+.section-head h2{margin:0;font-size:20px;letter-spacing:-.7px}
+.section-head p{margin:0;color:#71808c;font-size:11px}
+.trust-row{display:flex;gap:10px;flex-wrap:wrap}
+.trust-item{background:rgba(255,255,255,.56);border:1px solid rgba(44,53,64,.1);padding:11px 14px;border-radius:10px;font-size:11px;color:#53606c;font-weight:700}
+.trust-item span{color:var(--storm);font-weight:900;margin-right:6px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeUp .32s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.test-shell{max-width:900px;margin:12px auto;background:var(--paper);border:1px solid rgba(44,53,64,.12);border-radius:18px;overflow:hidden;box-shadow:0 16px 45px rgba(44,53,64,.08)}
+.test-top{background:var(--storm);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.test-top strong{font-size:14px}
+.test-top small{display:block;color:#c4d0da;font-size:10px;margin-top:4px}
+.timer{background:var(--sun);color:var(--storm);padding:10px 14px;border-radius:9px;font-weight:900;font-variant-numeric:tabular-nums}
+.progress-wrap{height:5px;background:#e3e9ee}
+.progress-bar{height:5px;background:var(--sun);width:10%;transition:width .25s}
+.test-body{padding:clamp(20px,4vw,36px)}
+.test-meta{display:flex;justify-content:space-between;gap:12px;color:#74808a;font-size:11px;font-weight:750}
+.question{font-size:clamp(20px,3vw,27px);line-height:1.35;letter-spacing:-.6px;margin:27px 0 24px;max-width:720px}
+.options{display:grid;gap:10px}
+.option{
+  text-align:left;display:flex;gap:13px;align-items:center;width:100%;padding:15px;
+  border:1px solid #d4dde5;border-radius:11px;background:#fff;color:var(--ink);font-size:13px;font-weight:650;
+  transition:border .15s,background .15s,transform .15s
+}
+.option:hover{border-color:#8c9ba8;transform:translateX(2px)}
+.option.selected{background:#fff9d9;border:2px solid var(--sun);padding:14px}
+.opt-key{width:27px;height:27px;border-radius:8px;background:#edf2f5;display:grid;place-items:center;font-size:11px;font-weight:900;color:var(--storm);flex:0 0 auto}
+.option.selected .opt-key{background:var(--sun)}
+.test-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 24px;border-top:1px solid #e4e9ed}
+.secondary{border:1px solid #cbd5dd;background:#fff;color:var(--storm);border-radius:9px;padding:11px 15px;font-weight:800;font-size:12px}
+.nav-right{display:flex;gap:9px}
+.question-dots{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 0}
+.qdot{width:30px;height:30px;border-radius:8px;border:1px solid #d0d9e1;background:#fff;color:#68747e;font-size:10px;font-weight:800}
+.qdot.current{background:var(--storm);color:#fff;border-color:var(--storm)}
+.qdot.done{background:var(--sun);color:var(--storm);border-color:var(--sun)}
+.result-card{max-width:760px;margin:24px auto;background:var(--paper);border-radius:18px;padding:clamp(24px,5vw,48px);text-align:center;border:1px solid rgba(44,53,64,.12)}
+.result-icon{width:70px;height:70px;border-radius:22px;background:var(--sun);display:grid;place-items:center;margin:0 auto 20px;font-size:30px}
+.result-card h1{font-size:34px;letter-spacing:-1.3px;margin:0 0 8px}
+.result-card p{color:#6f7b85;font-size:13px}
+.score{font-size:58px;font-weight:950;letter-spacing:-3px;color:var(--storm);margin:24px 0 5px}
+.result-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:25px 0}
+.result-breakdown div{background:#edf2f5;border-radius:10px;padding:14px}
+.result-breakdown strong{display:block;font-size:19px}
+.result-breakdown span{font-size:10px;color:#74808a}
+.admin-wrap{max-width:520px;margin:25px auto;background:var(--paper);border-radius:18px;padding:clamp(24px,4vw,38px);border:1px solid rgba(44,53,64,.12)}
+.admin-icon{width:48px;height:48px;border-radius:14px;background:var(--storm);color:var(--sun);display:grid;place-items:center;font-size:21px;margin-bottom:20px}
+.admin-wrap h1{font-size:28px;letter-spacing:-1px;margin:0 0 6px}
+.admin-wrap>p{color:#74808a;font-size:12px;line-height:1.6;margin:0 0 24px}
+.field-label{display:block;font-size:11px;font-weight:850;margin:15px 0 7px}
+.field{width:100%;padding:14px;border:1px solid #cbd5dd;border-radius:9px;background:#fff;outline:none}
+.field:focus{border-color:var(--storm);box-shadow:0 0 0 3px rgba(44,53,64,.1)}
+.helper{font-size:10px;color:#75818c;line-height:1.5;margin-top:8px}
+.admin-notice{background:#edf2f5;border-left:3px solid var(--sun);padding:11px 13px;font-size:10px;line-height:1.5;color:#64717c;margin-top:17px;border-radius:0 8px 8px 0}
+.admin-dash{max-width:1050px;margin:16px auto}
+.dash-head{display:flex;justify-content:space-between;gap:15px;align-items:center;margin:20px 0}
+.dash-head h1{font-size:28px;letter-spacing:-1px;margin:0}
+.dash-head p{color:#75818b;font-size:11px;margin:5px 0 0}
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.dash-stat{background:var(--paper);border:1px solid rgba(44,53,64,.1);border-radius:13px;padding:18px}
+.dash-stat span{font-size:10px;color:#78848e;font-weight:750}
+.dash-stat strong{display:block;font-size:27px;margin-top:7px;color:var(--storm)}
+.panel{background:var(--paper);border:1px solid rgba(44,53,64,.1);border-radius:14px;margin-top:15px;padding:20px;overflow:auto}
+.panel h3{font-size:14px;margin:0 0 15px}
+table{width:100%;border-collapse:collapse;min-width:560px;text-align:left;font-size:11px}
+th{color:#7a8791;font-size:9px;text-transform:uppercase;letter-spacing:.8px;padding:10px;border-bottom:1px solid #dfe6eb}
+td{padding:13px 10px;border-bottom:1px solid #e8edf1;color:#46525d}
+.status{display:inline-block;background:#e8eef2;color:#3d4b57;padding:5px 8px;border-radius:99px;font-size:9px;font-weight:850}
+.status.done{background:#fff3b8;color:#4b421b}
+.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#7b8791;font-size:10px;padding:25px 3px 0}
+.hidden{display:none!important}
+@media(max-width:780px){
+ .hero{grid-template-columns:1fr}.hero-main{min-height:390px}.hero-side{display:grid;grid-template-columns:1fr 1fr}.benefit-card{grid-column:1/-1}
+ .dash-stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+ .topbar{height:62px;padding:0 14px}.brand{font-size:17px}.preview-tag{display:none}
+ .top-actions{gap:5px}.pill{padding:8px 10px;font-size:10px}
+ .page{padding:22px 13px 45px}.hero-main{padding:25px 22px;min-height:400px}.hero-main h1{font-size:44px}
+ .hero-side{display:flex}.stats{gap:6px}.stat{padding:12px 8px}.stat strong{font-size:21px}
+ .test-top{padding:15px}.test-bottom{padding:14px}.test-meta{font-size:10px}
+ .dash-stats{gap:8px}.dash-stat{padding:13px}.dash-stat strong{font-size:23px}
+ .section-head{align-items:start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">P</span><span>PrepareKora<span class="dot">.in</span></span></div>
+  <div class="top-actions">
+    <span class="preview-tag">Standalone preview</span>
+    <button class="pill active" id="studentTab" onclick="showScreen('intro')">Student</button>
+    <button class="small-btn" id="langBtn" onclick="toggleLanguage()">অসমীয়া</button>
+  </div>
+</header>
+
+<main class="page">
+  <section id="intro" class="screen active">
+    <div class="hero">
+      <div class="hero-main">
+        <div class="eyebrow" data-i18n="buyerBenefit">Exclusive eBook Buyer Benefit</div>
+        <h1 data-i18n="thankYou">Thank You for <span>Choosing Us!</span></h1>
+        <p data-i18n="thankDesc">Your eBook purchase comes with this complimentary practice test. We’re glad to be part of your exam preparation journey.</p>
+        <div class="hero-footer">
+          <button class="primary" onclick="startTest()" data-i18n="startTest">Start Your Practice Test →</button>
+          <span class="subtle-note" data-i18n="privateLink">Your personal test link · One attempt</span>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="side-card benefit-card">
+          <div>
+            <div class="side-label" data-i18n="bonus">Included with your eBook</div>
+            <h2 data-i18n="testReady">Your Mock Test Is Ready!</h2>
+            <p data-i18n="practiceDesc">A focused practice session to check your preparation.</p>
+          </div>
+          <div class="big-check">✓</div>
+        </div>
+        <div class="side-card">
+          <div class="stats">
+            <div class="stat"><strong>10</strong><span data-i18n="questions">Questions</span></div>
+            <div class="stat"><strong>10 min</strong><span data-i18n="duration">Duration</span></div>
+            <div class="stat"><strong>10</strong><span data-i18n="marks">Marks</span></div>
+          </div>
+          <div class="instructions">
+            <h3 data-i18n="beforeBegin">Before You Begin</h3>
+            <div class="instruction"><b>1</b><span data-i18n="rule1">Each question carries 1 mark.</span></div>
+            <div class="instruction"><b>2</b><span data-i18n="rule2">Navigate freely before submission.</span></div>
+            <div class="instruction"><b>3</b><span data-i18n="rule3">Your test auto-submits when time expires.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section-head"><h2 data-i18n="focusTitle">A focused practice session</h2><p data-i18n="focusDesc">Designed to help you prepare with confidence.</p></div>
+    <div class="trust-row">
+      <div class="trust-item"><span>✓</span><span data-i18n="benefit1">Exclusive buyer access</span></div>
+      <div class="trust-item"><span>◷</span><span data-i18n="benefit2">Timed examination</span></div>
+      <div class="trust-item"><span>↗</span><span data-i18n="benefit3">Instant result review</span></div>
+    </div>
+  </section>
+
+  <section id="test" class="screen">
+    <div class="test-shell">
+      <div class="test-top">
+        <div><strong data-i18n="testTitle">ADRE Practice Test</strong><small data-i18n="testSub">Personal buyer access · Sample preview</small></div>
+        <div class="timer" id="timer">10:00</div>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="test-body">
+        <div class="test-meta"><span id="questionCount">QUESTION 01 / 10</span><span id="answeredCount">0 ANSWERED</span></div>
+        <h2 class="question" id="questionText"></h2>
+        <div class="options" id="options"></div>
+        <div class="question-dots" id="questionDots"></div>
+      </div>
+      <div class="test-bottom">
+        <button class="secondary" onclick="previousQuestion()" data-i18n="previous">← Previous</button>
+        <div class="nav-right">
+          <button class="secondary" onclick="submitTest()" data-i18n="submitTest">Submit Test</button>
+          <button class="primary" onclick="nextQuestion()" data-i18n="next">Next →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="screen">
+    <div class="result-card">
+      <div class="result-icon">✓</div>
+      <div class="eyebrow" style="color:#8a7410;justify-content:center" data-i18n="completed">Test completed</div>
+      <h1 data-i18n="resultTitle">Your effort matters.</h1>
+      <p data-i18n="resultDesc">Here is your practice test performance.</p>
+      <div class="score" id="scoreText">0/10</div>
+      <div class="result-breakdown">
+        <div><strong id="correctText">0</strong><span data-i18n="correct">Correct</span></div>
+        <div><strong id="wrongText">0</strong><span data-i18n="incorrect">Incorrect</span></div>
+        <div><strong id="skipText">10</strong><span data-i18n="unanswered">Unanswered</span></div>
+      </div>
+      <p data-i18n="resultNote">This is a visual preview. In the live platform, results and explanations will be saved securely.</p>
+      <button class="primary" onclick="resetTest()" data-i18n="backIntro">Back to Introduction</button>
+    </div>
+  </section>
+
+  <div class="footer"><span>© PrepareKora.in · Mock Test Preview</span><span data-i18n="footerNote">Preview data only · Not connected to a backend</span></div>
+</main>
+
+<script>
+const translations={
+en:{
+ buyerBenefit:"Exclusive eBook Buyer Benefit",thankYou:'Thank You for <span>Choosing Us!</span>',
+ thankDesc:"Your eBook purchase comes with this complimentary practice test. We’re glad to be part of your exam preparation journey.",
+ startTest:"Start Your Practice Test →",privateLink:"Your personal test link · One attempt",bonus:"Included with your eBook",
+ testReady:"Your Mock Test Is Ready!",practiceDesc:"A focused practice session to check your preparation.",
+ questions:"Questions",duration:"Duration",marks:"Marks",beforeBegin:"Before You Begin",
+ rule1:"Each question carries 1 mark.",rule2:"Navigate freely before submission.",rule3:"Your test auto-submits when time expires.",
+ focusTitle:"A focused practice session",focusDesc:"Designed to help you prepare with confidence.",
+ benefit1:"Exclusive buyer access",benefit2:"Timed examination",benefit3:"Instant result review",
+ testTitle:"ADRE Practice Test",testSub:"Personal buyer access · Sample preview",previous:"← Previous",submitTest:"Submit Test",next:"Next →",
+ completed:"Test completed",resultTitle:"Your effort matters.",resultDesc:"Here is your practice test performance.",
+ correct:"Correct",incorrect:"Incorrect",unanswered:"Unanswered",resultNote:"This is a visual preview. In the live platform, results and explanations will be saved securely.",
+ backIntro:"Back to Introduction",adminAccess:"Administrator access",adminLoginTitle:"Admin Sign In",
+ adminLoginDesc:"Enter your administrator PIN to access the management dashboard.",pinLabel:"Dynamic admin PIN",
+ pinHelper:"The PIN changes every minute using Kolkata time (IST).",
+ pinNotice:"Security: the live system must validate this PIN on the Flask server. This standalone preview does not authenticate or expose the PIN-generation code.",
+ previewDashboard:"View Dashboard Preview →",previewOnly:"Preview navigation only — not a live login.",
+ adminPanel:"Administration",dashboardTitle:"Dashboard overview",dashboardSub:"Manage tests, buyer links and submissions.",
+ logout:"← Sign out",totalTests:"TOTAL TESTS",linksIssued:"LINKS ISSUED",attemptsDone:"COMPLETED",activeLinks:"ACTIVE LINKS",
+ recentActivity:"Recent buyer access",quickActions:"Management areas",manageTests:"Test management",manageLinks:"Buyer links",
+ viewResults:"Results & CSV export",footerNote:"Preview data only · Not connected to a backend"
+},
+as:{
+ buyerBenefit:"ই-বুক ক্ৰেতাৰ বাবে বিশেষ সুবিধা",thankYou:'আমাক বাছনি কৰাৰ বাবে <span>ধন্যবাদ!</span>',
+ thankDesc:"আপোনাৰ ই-বুক ক্ৰয়ৰ সৈতে এই বিনামূলীয়া অনুশীলনী পৰীক্ষাটো অন্তৰ্ভুক্ত আছে। আপোনাৰ পৰীক্ষাৰ প্ৰস্তুতিত অংশ হ’বলৈ পাই আমি আনন্দিত।",
+ startTest:"অনুশীলনী পৰীক্ষা আৰম্ভ কৰক →",privateLink:"আপোনাৰ ব্যক্তিগত পৰীক্ষাৰ লিংক · এটা প্ৰচেষ্টা",bonus:"আপোনাৰ ই-বুকৰ সৈতে অন্তৰ্ভুক্ত",
+ testReady:"আপোনাৰ মক টেষ্ট সাজু!",practiceDesc:"আপোনাৰ প্ৰস্তুতি পৰীক্ষা কৰাৰ বাবে এটা অনুশীলনী।",
+ questions:"প্ৰশ্ন",duration:"সময়",marks:"নম্বৰ",beforeBegin:"আৰম্ভ কৰাৰ আগতে",
+ rule1:"প্ৰতিটো প্ৰশ্নৰ বাবে ১ নম্বৰ।",rule2:"জমা দিয়াৰ আগতে যিকোনো প্ৰশ্নলৈ যাব পাৰিব।",rule3:"সময় শেষ হ’লে পৰীক্ষাটো স্বয়ংক্ৰিয়ভাৱে জমা হ’ব।",
+ focusTitle:"এটা লক্ষ্যভিত্তিক অনুশীলনী",focusDesc:"আত্মবিশ্বাসেৰে প্ৰস্তুতি চলোৱাত সহায় কৰিবলৈ প্ৰস্তুত কৰা হৈছে।",
+ benefit1:"ক্ৰেতাৰ বাবে বিশেষ প্ৰৱেশ",benefit2:"সময়-নিৰ্ধাৰিত পৰীক্ষা",benefit3:"তৎক্ষণাত ফলাফল",
+ testTitle:"ADRE অনুশীলনী পৰীক্ষা",testSub:"ব্যক্তিগত ক্ৰেতা প্ৰৱেশ · নমুনা প্ৰিভিউ",previous:"← আগৰ",submitTest:"পৰীক্ষা জমা দিয়ক",next:"পিছৰ →",
+ completed:"পৰীক্ষা সম্পূৰ্ণ",resultTitle:"আপোনাৰ প্ৰচেষ্টা গুৰুত্বপূৰ্ণ।",resultDesc:"আপোনাৰ অনুশীলনী পৰীক্ষাৰ ফলাফল ইয়াত চাওক।",
+ correct:"শুদ্ধ",incorrect:"ভুল",unanswered:"উত্তৰ নিদিয়া",resultNote:"এইটো কেৱল এটা দৃশ্যমান প্ৰিভিউ। বাস্তৱ প্লেটফৰ্মত ফলাফল আৰু ব্যাখ্যা সুৰক্ষিতভাৱে সংৰক্ষণ কৰা হ’ব।",
+ backIntro:"আৰম্ভণিলৈ উভতি যাওক",adminAccess:"প্ৰশাসকৰ প্ৰৱেশ",adminLoginTitle:"এডমিন লগইন",
+ adminLoginDesc:"ডেশ্বব’ৰ্ড ব্যৱহাৰ কৰিবলৈ আপোনাৰ এডমিন PIN দিয়ক।",pinLabel:"পৰিৱৰ্তনশীল এডমিন PIN",
+ pinHelper:"PIN-টো কলকাতা সময় (IST) অনুসৰি প্ৰতি মিনিটত সলনি হয়।",
+ pinNotice:"সুৰক্ষা: বাস্তৱ ছিষ্টেমত Flask ছাৰ্ভাৰে PIN পৰীক্ষা কৰিব। এই প্ৰিভিউত প্ৰকৃত লগইন বা PIN তৈয়াৰ কৰা ক’ড নাই।",
+ previewDashboard:"ডেশ্বব’ৰ্ড প্ৰিভিউ চাওক →",previewOnly:"কেৱল প্ৰিভিউ নেভিগেচন — প্ৰকৃত লগইন নহয়।",
+ adminPanel:"প্ৰশাসন",dashboardTitle:"ডেশ্বব’ৰ্ডৰ সাৰাংশ",dashboardSub:"পৰীক্ষা, ক্ৰেতাৰ লিংক আৰু জমা দিয়া উত্তৰ পৰিচালনা কৰক।",
+ logout:"← ছাইন আউট",totalTests:"মুঠ পৰীক্ষা",linksIssued:"জাৰি কৰা লিংক",attemptsDone:"সম্পূৰ্ণ",activeLinks:"সক্ৰিয় লিংক",
+ recentActivity:"শেহতীয়া ক্ৰেতাৰ প্ৰৱেশ",quickActions:"পৰিচালনা বিভাগ",manageTests:"পৰীক্ষা পৰিচালনা",manageLinks:"ক্ৰেতাৰ লিংক",
+ viewResults:"ফলাফল আৰু CSV এক্সপ’ৰ্ট",footerNote:"কেৱল নমুনা তথ্য · বেকএণ্ডৰ সৈতে সংযুক্ত নহয়"
+}
+};
+const questions=[
+ {q:["What is the capital of Assam?","অসমৰ ৰাজধানী কি?"],o:[["Guwahati","Dispur","Jorhat","Tezpur"],["গুৱাহাটী","দিছপুৰ","যোৰহাট","তেজপুৰ"]],a:1},
+ {q:["Which is the largest planet in our Solar System?","আমাৰ সৌৰজগতৰ আটাইতকৈ ডাঙৰ গ্ৰহ কোনটো?"],o:[["Earth","Mars","Jupiter","Venus"],["পৃথিৱী","মংগল","বৃহস্পতি","শুক্ৰ"],],a:2},
+ {q:["What is the national animal of India?","ভাৰতৰ ৰাষ্ট্ৰীয় পশু কি?"],o:[["Lion","Tiger","Elephant","Leopard"],["সিংহ","বাঘ","হাতী","নাহৰফুটুকী"],],a:1},
+ {q:["Which river is known as the lifeline of Assam?","কোনখন নদীক অসমৰ জীৱনৰেখা বুলি কোৱা হয়?"],o:[["Ganga","Yamuna","Brahmaputra","Barak"],["গংগা","যমুনা","ব্ৰহ্মপুত্ৰ","বৰাক"],],a:2},
+ {q:["How many sides does a hexagon have?","এটা ষড়ভুজৰ কেইটা বাহু থাকে?"],o:[["Five","Six","Seven","Eight"],["পাঁচটা","ছটা","সাতটা","আঠটা"],],a:1},
+ {q:["Which gas do plants absorb during photosynthesis?","উদ্ভিদে সালোক সংশ্লেষণৰ সময়ত কোনটো গেছ গ্ৰহণ কৰে?"],o:[["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],["অক্সিজেন","নাইট্ৰজেন","কাৰ্বন ডাই অক্সাইড","হাইড্ৰজেন"],],a:2},
+ {q:["Which is the currency of Japan?","জাপানৰ মুদ্ৰাৰ নাম কি?"],o:[["Won","Yen","Dollar","Rupee"],["ৱন","য়েন","ডলাৰ","টকা"],],a:1},
+ {q:["Who is known as the Iron Man of India?","ভাৰতৰ লৌহ পুৰুষ বুলি কাক কোৱা হয়?"],o:[["Sardar Vallabhbhai Patel","Subhas Chandra Bose","Jawaharlal Nehru","B. R. Ambedkar"],["চৰ্দাৰ বল্লভভাই পেটেল","সুভাষ চন্দ্ৰ বসু","জৱাহৰলাল নেহৰু","বি. আৰ. আম্বেদকাৰ"],],a:0},
+ {q:["Which instrument is used to measure temperature?","উষ্ণতা জুখিবলৈ কোনটো যন্ত্ৰ ব্যৱহাৰ কৰা হয়?"],o:[["Barometer","Thermometer","Hygrometer","Anemometer"],["বায়ুচাপ মাপক","থাৰ্মোমিটাৰ","আৰ্দ্ৰতা মাপক","বতাহৰ বেগ মাপক"],],a:1},
+ {q:["In which year did India become a republic?","ভাৰতে কোন চনত গণৰাজ্য হিচাপে পৰিগণিত হৈছিল?"],o:[["1947","1948","1950","1952"],["১৯৪৭","১৯৪৮","১৯৫০","১৯৫২"],],a:2}
+];
+let lang="en",current=0,answers=Array(questions.length).fill(null),seconds=600,timerHandle=null;
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.getElementById("studentTab").classList.toggle("active",["intro","test","result"].includes(id));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function toggleLanguage(){
+ lang=lang==="en"?"as":"en";
+ document.body.classList.toggle("as-mode",lang==="as");
+ document.documentElement.lang=lang==="as"?"as":"en";
+ document.getElementById("langBtn").textContent=lang==="en"?"অসমীয়া":"English";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+   const key=el.dataset.i18n;if(translations[lang][key])el.innerHTML=translations[lang][key];
+ });
+ if(document.getElementById("test").classList.contains("active"))renderQuestion();
+}
+function startTest(){
+ current=0;answers=Array(questions.length).fill(null);seconds=600;
+ renderQuestion();showScreen("test");clearInterval(timerHandle);updateTimer();
+ timerHandle=setInterval(()=>{seconds--;updateTimer();if(seconds<=0)submitTest();},1000);
+}
+function updateTimer(){
+ const m=Math.floor(seconds/60),s=seconds%60;
+ document.getElementById("timer").textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+}
+function renderQuestion(){
+ const q=questions[current],idx=lang==="en"?0:1;
+ document.getElementById("questionCount").textContent=(lang==="en"?"QUESTION ":"প্ৰশ্ন ")+String(current+1).padStart(2,"0")+" / 10";
+ document.getElementById("answeredCount").textContent=answers.filter(x=>x!==null).length+(lang==="en"?" ANSWERED":" টা উত্তৰ দিয়া হৈছে");
+ document.getElementById("questionText").textContent=q.q[idx];
+ document.getElementById("progressBar").style.width=((current+1)/questions.length*100)+"%";
+ document.getElementById("options").innerHTML=q.o[idx].map((v,i)=>`<button class="option ${answers[current]===i?"selected":""}" onclick="chooseAnswer(${i})"><span class="opt-key">${String.fromCharCode(65+i)}</span><span>${v}</span></button>`).join("");
+ document.getElementById("questionDots").innerHTML=questions.map((_,i)=>`<button class="qdot ${i===current?"current":""} ${answers[i]!==null?"done":""}" onclick="goQuestion(${i})">${i+1}</button>`).join("");
+}
+function chooseAnswer(i){answers[current]=i;renderQuestion()}
+function goQuestion(i){current=i;renderQuestion()}
+function previousQuestion(){if(current>0){current--;renderQuestion()}}
+function nextQuestion(){if(current<questions.length-1){current++;renderQuestion()}else submitTest()}
+function submitTest(){
+ clearInterval(timerHandle);
+ const correct=answers.reduce((n,a,i)=>n+(a===questions[i].a?1:0),0);
+ const wrong=answers.filter((a,i)=>a!==null&&a!==questions[i].a).length;
+ const skipped=answers.filter(a=>a===null).length;
+ document.getElementById("scoreText").textContent=correct+"/10";
+ document.getElementById("correctText").textContent=correct;
+ document.getElementById("wrongText").textContent=wrong;
+ document.getElementById("skipText").textContent=skipped;
+ showScreen("result");
+}
+function resetTest(){clearInterval(timerHandle);showScreen("intro")}
+</script>
+</body>
+</html>
